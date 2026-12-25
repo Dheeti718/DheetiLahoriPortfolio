@@ -1,0 +1,821 @@
+/* ==========================================================
+   HOME PAGE STYLESHEET
+
+   1. Design tokens   <- change spacing, radius and type here
+   2. Base
+   3. Navigation bar
+   4. Layout sections
+   5. Components (cards, pills, buttons)
+   6. Responsive (adjusts tokens and stacks the layouts)
+   ========================================================== */
+
+
+/* ==========================================================
+   1. DESIGN TOKENS
+   Every section, card and image reads from these, so changing
+   one value updates the whole page. The responsive section at
+   the bottom only changes these values at each breakpoint.
+   ========================================================== */
+
+:root {
+    /* Colours */
+    --cream: #f9f2eb;
+    --brown: #a18468;
+    --dark: #292929;
+    --grey: #777;
+    --grey-dark: #666;
+    --border: #e5e5e5;
+
+    /* Spacing */
+    --gutter: 8%;              /* left/right edge of every section */
+    --section-space: 60px;     /* vertical gap between sections */
+    --column-gap: 40px;        /* gap between columns */
+    --wide-gap: 100px;         /* gap between the contact columns */
+    --heading-gap: 24px;       /* space under headings */
+    --grid-gap: 30px;          /* gap between cards */
+    --card-padding: 28px;      /* inside project and post cards */
+    --card-padding-sm: 16px 24px;  /* inside certification cards */
+    --nav-offset: 75px;        /* clears the fixed navbar */
+
+    /* Shape: one radius for every card and image */
+    --radius: 20px;
+    --radius-pill: 35px;       /* pills, buttons */
+
+    /* Type */
+    --h2-size: 40px;
+    --subtitle-size: clamp(20px, 2.4vw, 27px);
+    --body-size: 1rem;
+    --card-text: 0.9375rem;
+    --pill-font: 1rem;
+    --pill-padding: 14px 24px;
+
+    /* Skill tiles */
+    --tile-height: 120px;
+    --tile-icon: 110px;
+}
+
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: 400;
+    background-color: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden; /* stops the glow circle causing sideways scroll */
+}
+
+section {
+    scroll-margin-top: 120px;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Scroll reveal (change translateY(0) to 40px for a slide-up) */
+.reveal {
+    opacity: 0;
+    transform: translateY(0);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==========================================================
+   3. NAVIGATION BAR
+   ========================================================== */
+
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    width: 85%;
+    max-width: 1500px;
+    padding: 15px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* Glass effect */
+    background: rgba(255, 255, 255, 0.651);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--brown);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--brown);
+}
+
+.menu-button {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 18px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-button span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--dark);
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+
+/* ==========================================================
+   4. LAYOUT SECTIONS
+   ========================================================== */
+
+/* ---------- Every section except the hero ----------
+   :where() keeps this rule's specificity at zero, so any
+   class below (e.g. .contact-section) can override it
+   without !important. */
+
+:where(section:not(.hero)) {
+    min-height: 200px;
+    padding: calc(var(--section-space) / 2) var(--gutter) var(--section-space);
+}
+
+:where(section:not(.hero)) h2 {
+    font-size: var(--h2-size);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 var(--heading-gap);
+}
+
+
+/* ---------- Hero ---------- */
+
+.hero {
+    min-height: 100vh;
+    margin-top: var(--nav-offset);
+    margin-bottom: var(--section-space);
+    padding-inline: var(--gutter);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--column-gap);
+}
+
+.column {
+    flex: 1;
+    min-width: 0;
+}
+
+.intro {
+    font-size: 1.25rem;
+    letter-spacing: 4px;
+    color: var(--brown);
+}
+
+/* Name */
+.hero h1 {
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 600;
+}
+
+/* Subtitle */
+.hero h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: var(--subtitle-size);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--brown);
+    margin: 12px 0 var(--heading-gap);
+}
+
+/* About me */
+.hero .description {
+    max-width: 550px;
+    font-size: var(--body-size);
+    line-height: 1.8;
+    color: var(--grey);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: var(--heading-gap);
+}
+
+.profile-container {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+}
+
+/* Soft glow behind the photo */
+.profile-container::before {
+    content: "";
+    position: absolute;
+    bottom: -150px;
+    left: 70px;
+    width: 400px;
+    height: 400px;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(163, 118, 76, 0.336) 5%,
+        rgba(206, 144, 85, 0.19) 26%,
+        rgba(220, 185, 152, 0.19) 40%,
+        transparent 70%
+    );
+}
+
+.profile-container img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    aspect-ratio: 390 / 480;
+    object-fit: cover;
+    object-position: center;
+    border-radius: var(--radius);
+}
+
+
+/* ---------- Projects ---------- */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: var(--grid-gap);
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 300px;
+    padding: var(--card-padding);
+}
+
+.project-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.project-card .description {
+    font-size: var(--card-text);
+    margin-top: 10px;
+    line-height: 1.6;
+    color: var(--grey-dark);
+}
+
+.keywords {
+    padding-top: 10px;
+    padding-bottom: 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--brown);
+}
+
+/* Bottom of the card */
+.card-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: auto;
+}
+
+
+/* ---------- Posts ---------- */
+
+.posts-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
+}
+
+.post-container {
+    display: grid;
+    grid-template-columns: 225px 1fr;
+    grid-template-areas:
+        "image date"
+        "image title"
+        "image description"
+        "image button";
+    gap: 10px var(--column-gap);
+    width: 100%;
+    padding: var(--card-padding);
+}
+
+.post-image-container {
+    grid-area: image;
+    width: 225px;
+    height: 170px;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.post-image-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.post-date {
+    grid-area: date;
+    align-self: end;
+    font-size: 14px;
+    color: var(--brown);
+}
+
+.post-title {
+    grid-area: title;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.post-description {
+    grid-area: description;
+    align-self: start;
+    font-size: var(--card-text);
+    line-height: 1.6;
+    color: var(--grey-dark);
+}
+
+.post-button {
+    grid-area: button;
+    color: #000;
+    text-decoration: none;
+}
+
+
+/* ---------- Skills ---------- */
+
+.all-skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--grid-gap);
+}
+
+.skill-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: var(--tile-height);
+}
+
+.skill-container img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: var(--tile-icon);
+    height: var(--tile-icon);
+    padding: 15px;
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* ---------- Certifications ---------- */
+
+.certifications-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+}
+
+.certification-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    min-height: 80px;
+    padding: var(--card-padding-sm);
+}
+
+.certification-year {
+    margin: 0;
+    font-size: calc(var(--body-size) * 0.875);
+    color: var(--brown);
+}
+
+.certification-name {
+    margin: 0;
+    font-size: var(--body-size);
+    color: var(--dark);
+}
+
+
+/* ---------- Contact ---------- */
+
+.contact-section {
+    padding-block: var(--section-space);
+    background-color: var(--brown);
+}
+
+.contact-section h2.message {
+    font-family: 'Instrument Serif', serif;
+    font-size: var(--subtitle-size);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 0 0 20px;
+}
+
+.contact-intro {
+    max-width: 600px;
+    font-size: var(--body-size);
+    line-height: 1.8;
+    color: #f3f3f3;
+}
+
+.column-container {
+    display: flex;
+    gap: var(--wide-gap);
+    width: 100%;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: var(--heading-gap);
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* ==========================================================
+   5. COMPONENTS
+   ========================================================== */
+
+/* Cards: same background, border, radius and hover everywhere */
+.project-card,
+.post-container,
+.skill-container,
+.certification-container {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: box-shadow 0.3s ease;
+}
+
+.project-card:hover,
+.post-container:hover,
+.skill-container:hover,
+.certification-container:hover {
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.09);
+}
+
+/* Link text inside the View Project button */
+.project-card a,
+.view-project-button {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Pill buttons: shared shape */
+.primary-button,
+.secondary-button,
+.view-project-button,
+.button,
+.button2 {
+    display: inline-block;
+    padding: var(--pill-padding);
+    font-size: var(--pill-font);
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+/* Dark filled buttons */
+.primary-button,
+.view-project-button,
+.button {
+    background-color: var(--dark);
+    color: #ffffff;
+}
+
+.primary-button:hover,
+.view-project-button:hover {
+    background-color: var(--brown);
+}
+
+.button:hover {
+    background-color: var(--border);
+    color: var(--dark);
+}
+
+/* Outline button (cream page) */
+.secondary-button {
+    border: 1px solid var(--dark);
+    color: var(--dark);
+}
+
+.secondary-button:hover {
+    background-color: var(--dark);
+    color: #ffffff;
+}
+
+/* Outline button (brown contact section) */
+.button2 {
+    background-color: var(--brown);
+    color: var(--border);
+    border: 1px solid var(--border);
+}
+
+.button2:hover {
+    background-color: var(--dark);
+    color: #ffffff;
+    border-color: var(--dark);
+}
+
+
+/* ==========================================================
+   6. RESPONSIVE
+   Each breakpoint changes the tokens first, so spacing, radius
+   and type stay consistent everywhere, then adjusts layouts.
+   ========================================================== */
+
+/* ---------- Tablets and small laptops ---------- */
+@media (max-width: 1100px) {
+
+    :root {
+        --gutter: 6%;
+        --section-space: 50px;
+        --column-gap: 24px;
+        --wide-gap: 60px;
+    }
+
+    /* Navigation turns into a menu */
+    .navbar {
+        width: 90%;
+        flex-wrap: wrap;
+        border-radius: 35px;
+    }
+
+    .menu-button {
+        display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        max-height: 0;
+        padding: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.4s ease;
+    }
+
+    .nav-links.active {
+        max-height: 400px;
+        padding: 25px 0 15px;
+        opacity: 1;
+    }
+}
+
+
+/* ---------- Tablets: columns stack ---------- */
+@media (max-width: 900px) {
+
+    :root {
+        --nav-offset: 90px;
+        --wide-gap: 24px;
+    }
+
+    /* Hero stacks, photo centred */
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: auto;
+        padding-top: 30px;   /* breathing room below the navbar */
+    }
+
+    .profile-container {
+        justify-content: center;
+    }
+
+    .profile-container img {
+        max-width: 330px;
+    }
+
+    .profile-container::before {
+        left: 50%;
+        bottom: -120px;
+        transform: translateX(-50%);
+    }
+
+    /* Contact columns stack */
+    .column-container {
+        flex-direction: column;
+        gap: var(--column-gap);
+    }
+
+    /* Posts: description drops below the image */
+    .post-container {
+        grid-template-areas:
+            "image date"
+            "image title"
+            "description description"
+            "button button";
+        gap: 12px var(--column-gap);
+    }
+}
+
+
+/* ---------- Large phones ---------- */
+@media (max-width: 700px) {
+
+    :root {
+        --gutter: 5%;
+        --section-space: 40px;
+        --column-gap: 20px;
+        --heading-gap: 20px;
+        --grid-gap: 24px;
+        --card-padding: 24px;
+        --card-padding-sm: 14px 20px;
+
+        --radius: 16px;
+
+        --h2-size: 34px;
+        --body-size: 0.9375rem;
+        --pill-font: 0.875rem;
+        --pill-padding: 11px 18px;
+    }
+
+    .navbar {
+        top: 12px;
+        width: 92%;
+        padding: 12px 22px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .intro {
+        font-size: 0.9375rem;
+        letter-spacing: 3px;
+    }
+
+    /* Certifications: one column */
+    .certifications-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---------- Small phones ---------- */
+@media (max-width: 500px) {
+
+    :root {
+        --gutter: 4%;
+        --section-space: 30px;
+        --column-gap: 16px;
+        --heading-gap: 16px;
+        --grid-gap: 20px;
+        --card-padding: 20px;
+
+        --radius: 14px;
+
+        --h2-size: 30px;
+        --body-size: 0.875rem;
+        --card-text: 0.875rem;
+        --pill-font: 0.8125rem;
+        --pill-padding: 10px 15px;
+
+        --tile-height: 100px;
+        --tile-icon: 90px;
+
+        --nav-offset: 80px;
+    }
+
+    section {
+        scroll-margin-top: 90px;
+    }
+
+    .navbar {
+        width: 94%;
+        padding: 11px 18px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .menu-button {
+        width: 23px;
+        height: 16px;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .intro {
+        font-size: 0.8125rem;
+        letter-spacing: 2px;
+    }
+
+    .profile-container img {
+        max-width: 300px;
+    }
+
+    .profile-container::before {
+        bottom: -80px;
+        width: 250px;
+        height: 250px;
+    }
+
+    .project-card h3,
+    .post-title {
+        font-size: 18px;
+    }
+
+    /* Posts: single column */
+    .post-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "image"
+            "date"
+            "title"
+            "description"
+            "button";
+        gap: var(--heading-gap);
+    }
+
+    .post-image-container {
+        width: 100%;
+        height: 200px;
+    }
+}
