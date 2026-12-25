@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dheeti Lahori | Portfolio</title>
+
+    <link rel="stylesheet" href="project1.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">dheeti.</a>
+
+        <button class="menu-button" id="menu-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#featured">Featured</a>
+            <a href="index.html#skills">Skills</a>
+            <a href="index.html#certifications">Certifications & Awards</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+
+    </nav>
+
+    <section id="home" class="start">
+
+        <div class="column">
+            <p class="intro">project 1</p>
+
+            <h1>GCSE Algebra Revision Desktop App.</h1>
+
+            <h2>Cross-platform desktop application to help GCSE students with algebra revision.</h2>
+
+            <p class="description">A user-friendly algebra revision app targeted at GCSE students, combining flashcards, multiple choice quizzes in 8 key topics and the ability to track progress in each topic, helping students revise more efficiently.</p>
+            
+            <div class="start-button reveal">
+                <a href="https://github.com/Dheeti718/AlgebraRevisionApp" class="github-button">View Project in GitHub <span>↗</span></a>
+            </div>
+
+        </div>
+
+        <div class="column">
+            <div class="revision-app-photo-container">
+                <img src="images/revision_app_homescreen.png" alt="Profile Photo">
+            </div>
+        </div>
+
+    </section>
+
+    <section id="home" class="project-overview">
+        <h2>Project Overview.</h2>
+        <p class="project-description reveal">Revising for GCSE exams can feel overwhelming. There are countless websites, videos, practice questions, exam papers and flashcards available, but because they're spread across so many places, many students struggle to know where to start. Without a way to track progress, it's also hard to see improvement or stay motivated. This cross-platform desktop app, which runs on Windows and Mac, brings GCSE algebra revision into one place. Algebra is a large part of the maths course and one many students find difficult. The app is aligned with the AQA and Edexcel specifications, the two most widely used GCSE maths exam boards. Students can track their accuracy as they improve, which gives them a clear sense of achievement along the way.</p>
+    </section>
+
+    <section id="home" class="key-features">
+        <h2>Key Features.</h2>
+
+        
+        <div class="key-features-container reveal">
+
+            <div class="feature-container">
+                <p class="feature-overview">user accounts</p>
+                <p class="feature-detail">Students log in so their progress is saved in a database</p>
+            </div>
+
+            <div class="feature-container">
+                <p class="feature-overview">topic accuracy tracking</p>
+                <p class="feature-detail">Visualise accuracy in each topic, with the aim of reaching and maintaining 100%</p>
+            </div>
+
+            <div class="feature-container">
+                <p class="feature-overview">flashcards</p>
+                <p class="feature-detail">Revise formulae and key trigonometric values, self-assess each card as easy, moderate or hard, and track how many you've covered</p>
+            </div>
+
+            <div class="feature-container">
+                <p class="feature-overview">multiple choice quizzes</p>
+                <p class="feature-detail">Choose how many questions you want, get dynamically generated questions, and see your score at the end</p>
+            </div>
+
+        </div>
+
+        <section class="key-topics">
+
+            <div class="column1">   
+                <h2>8 Topics.</h2>
+
+                <div class="topics reveal">
+                    
+                    <p class="topic">Quadratic Equations</p>
+                    <p class="topic">Rearrange the Equation</p>
+                    <p class="topic">Expanding Double Brackets</p>
+                    <p class="topic">Linear Equations</p>
+                    <p class="topic">Expanding Brackets</p>
+                    <p class="topic">Collecting Like Terms</p>
+                    <p class="topic">Factorising into Single Bracket</p>
+                    <p class="topic">Linear Simultaneous Equations</p>
+                </div>
+                
+            </div>
+
+            <div class="column2">
+                <div class="topics-screen-photo-container">
+                    <img src="images/topics_screen.png" alt="Topics screen photo">
+                </div>
+            </div>
+
+        </section>
+
+    </section>
+
+    <section id="home" class="project-choices">
+        <h2>Why C#, Avalonia UI & SQLite?</h2>
+        <p class="explanation reveal">I chose C# as the primary programming language for its object-oriented programming capabilities, allowing me to develop a structured, modular and maintainable application. Its support for classes, inheritance and encapsulation also enabled me to organise the application's functionality efficiently and promote code reusability.</p>
+        <p class="explanation reveal">I used Avalonia UI as the framework for developing the graphical user interface because it supports cross-platform development, allowing my application to run on both Windows and macOS without requiring separate codebases. It also provided the flexibility to create a modern, responsive interface with a range of interactive components and customisable layouts.</p>
+        <p class="explanation reveal">SQLite was selected as the database management system due to its lightweight nature, efficiency and ability to operate without a separate database server. Its relational structure allowed me to store and manage user accounts, flashcards, multiple-choice questions and individual revision progress, while maintaining relationships between different data tables. This made it particularly suitable for an application requiring persistent data storage and individualised user experiences.</p>
+        
+    </section>
+
+
+    <section id="home" class="testing">
+
+        <div class="text-column">
+
+            <h2>Testing Video.</h2>
+
+            <p class="description reveal">The video walks through the application's key features and functionality, including the robustness of the user registration and authentication process, accessing interactive flashcards, completing multiple-choice quizzes and monitoring learning progress. It showcases the application's interface, core functionality and the different ways users can engage with the revision resources to strengthen their understanding of algebra. Each test case is described in more detail in the final report.</p>
+            
+        </div>
+
+        <div class="video-column">
+            <video id="testing-video" class="testing-video" video autoplay muted loop playsinline controls poster="thumbnail.jpg">
+                <source src="images/NEA-testing-video-compressed.mp4" type="video/mp4">
+                <!-- <source src="images/22147_7517-C_1746_TestingVideo.mp4" type="video/webm"> -->
+                Your browser doesn't support HTML video.
+            </video>
+        </div>
+
+    </section>
+
+    <section id="home" class="skills">
+        <h2>Skills Gained.</h2>
+
+        <p class="skill reveal">Programming in C#</p>
+        <p class="skill reveal">Avalonia UI framework & AXAML</p>
+        <p class="skill reveal">Relational database management in SQLite</p>
+        <p class="skill reveal">UML diagram design</p>
+        <p class="skill reveal">Software development life cycle</p>
+        <p class="skill reveal">Software testing</p>
+        <p class="skill reveal">Application of UX/UI design principles</p>
+        <p class="skill reveal">GitHub & version control</p>
+
+    </section>
+
+
+    <section class="documentation">
+
+        <div class="document-image">
+            <div class="document-photo-container">
+                <img src="images/desktop_app_documentation.png" alt="Topics screen photo">
+            </div>
+        </div>
+
+        <div class="document-text">
+
+            <h2>Full Documentation.</h2>
+
+            <div class="read-more-text">
+                <p>View the final report, including the project analysis, documented design consisting of UML diagrams, database queries and flowcharts, the entire code, the testing process, evaluation of the project and a complete bibliography.</p>
+
+                <div class="documentation-button reveal">
+                    <a href="images/Desktop_app_documentation.pdf" target="_blank" class="pdf-button">View PDF <span>↗</span></a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="footer" class="footer-section">
+
+        <div class="column-container">        
+
+            <div class="column"> 
+                <a href="index.html" class="logo-white">dheeti.</a>
+            </div>
+
+            <div class="column">
+                <div class="button-container">
+
+                    <div class="button-row">
+                        <a href="mailto:lahoridheeti@gmail.com" class="emailId">lahoridheeti@gmail.com</a> • <a href="https://www.linkedin.com/in/dheeti-lahori-070068336" class="linkedIn" target="_blank" rel="noopener noreferrer"class="button2">LinkedIn</a> • <a href="https://github.com/Dheeti718" class="github" target="_blank" rel="noopener noreferrer"class="button2">GitHub</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
